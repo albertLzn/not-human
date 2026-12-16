@@ -1,0 +1,96 @@
+/* Not Human : une salle d'observation. Verre froid, encre bleu nuit ; le rouge ne sert qu'aux votes et aux éliminations. */
+:root {
+  --glass: #dfe5e8;
+  --panel: #f6f8f9;
+  --ink: #14222c;
+  --muted: #5d6e79;
+  --line: #c3ccd2;
+  --alarm: #c8341e;
+  --mine: #e6edf1;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--glass); color: var(--ink); font: 16px/1.5 var(--sans); }
+#app { min-height: 100%; }
+button { font: inherit; cursor: pointer; border-radius: 6px; padding: 10px 18px; border: 1px solid var(--ink); }
+button:focus-visible, textarea:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.primary { background: var(--ink); color: var(--panel); }
+.primary:hover { background: #22384a; }
+.ghost { background: transparent; color: var(--ink); }
+.error { color: var(--alarm); margin-top: 12px; }
+
+/* Le logo : le mot « Human » barré, comme un nom rayé d'une liste. */
+.logo { font-size: clamp(44px, 9vw, 92px); line-height: .95; letter-spacing: -.03em; font-weight: 800; margin: 0 0 28px; }
+.logo.small { font-size: 26px; margin-bottom: 6px; }
+
+.intro { max-width: 620px; margin: 0 auto; padding: 12vh 24px 48px; }
+.lede { font-size: 19px; margin: 0 0 14px; }
+.rules { margin: 22px 0 22px; padding-left: 22px; color: var(--muted); }
+.rules li { margin: 6px 0; }
+.intro .primary { margin-top: 18px; }
+
+.room { display: grid; grid-template-columns: 220px 1fr; height: 100vh; }
+.people { padding: 24px 20px; border-right: 1px solid var(--line); }
+.round { color: var(--muted); margin: 0 0 22px; font-size: 14px; }
+.people ul { list-style: none; margin: 0; padding: 0; }
+.people li { display: flex; align-items: center; gap: 10px; padding: 7px 0; font-weight: 600; }
+.people li em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 13px; }
+.people .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ink); flex: none; }
+.people li.out { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--alarm); }
+.people li.out .dot { background: var(--alarm); }
+.people li.me .dot { background: transparent; border: 2px solid var(--ink); }
+
+.chat { display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
+.log { list-style: none; margin: 0; padding: 24px clamp(16px, 4vw, 48px); overflow-y: auto; flex: 1; }
+.log li { max-width: 640px; margin: 0 0 16px; }
+.log p { margin: 2px 0 0; }
+.who { font-weight: 700; font-size: 14px; }
+.secs { font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; margin-left: 4px; }
+.log li.mine { margin-left: auto; background: var(--mine); padding: 10px 14px; border-radius: 10px; }
+.log li.host { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 8px; max-width: none; }
+.log li.host p { font-size: 21px; line-height: 1.35; font-weight: 600; }
+.log li.host .who { color: var(--muted); font-weight: 400; }
+.log li.vote { color: var(--muted); font-size: 15px; margin-bottom: 6px; }
+.log li.vote strong { color: var(--ink); }
+.log li.system { font-size: 15px; padding: 8px 0; }
+.log li.system.alarm { color: var(--alarm); font-weight: 700; }
+
+.typing { padding: 0 clamp(16px, 4vw, 48px) 8px; color: var(--muted); font-size: 14px; }
+.typing span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); margin-right: 3px; animation: blink 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; margin-right: 8px; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+.dock { border-top: 1px solid var(--line); padding: 16px clamp(16px, 4vw, 48px) 20px; }
+.dock:empty { display: none; }
+.prompt { display: block; font-weight: 600; margin: 0 0 8px; }
+textarea { width: 100%; resize: none; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink); }
+.row { display: flex; align-items: center; gap: 10px; margin-top: 10px; justify-content: flex-end; }
+.clock { margin-right: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
+.votes { display: flex; flex-wrap: wrap; gap: 10px; }
+.choice { background: #fff; }
+.choice:hover { border-color: var(--alarm); color: var(--alarm); }
+
+/* La fin : le seul moment où le jeu change de voix. */
+.finale { max-width: 640px; margin: 0 auto; padding: 10vh 24px 64px; }
+.verdict { font-size: 22px; font-weight: 700; margin: 0 0 40px; }
+.verdict.alarm { color: var(--alarm); }
+.reveal h2 { font-size: clamp(26px, 4.5vw, 36px); line-height: 1.15; letter-spacing: -.01em; margin: 6px 0 14px; }
+.eyebrowless { color: var(--muted); margin: 0; }
+.diary { margin: 28px 0 0; padding: 24px 26px; background: var(--panel); border-left: 3px solid var(--ink); font-family: var(--serif); font-size: 18px; line-height: 1.6; }
+.diary p { margin: 0 0 16px; }
+.diary span { display: block; font-family: var(--sans); font-size: 13px; color: var(--muted); }
+.diary .last { font-style: italic; margin-bottom: 0; }
+.question { font-family: var(--serif); font-size: clamp(28px, 5vw, 44px); line-height: 1.2; margin: 56px 0 36px; }
+
+@media (max-width: 720px) {
+  .room { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .people { border-right: 0; border-bottom: 1px solid var(--line); padding: 14px 16px; }
+  .people ul { display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  .round { margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .typing span { animation: none; opacity: .6; } }
+.logo s { text-decoration-color: var(--alarm); text-decoration-thickness: .09em; }
+
+#key { display: block; width: 100%; max-width: 320px; font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; margin-bottom: 4px; }

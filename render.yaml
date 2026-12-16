@@ -1,0 +1,31 @@
+# Not Human, version personnelle : ton abonnement Claude Pro (CLI Claude Code), derrière un code d'accès que toi seul connais.
+# Deux services gratuits sur Render (Blueprint) : la page du jeu et son serveur.
+services:
+  - type: web
+    name: not-human-server
+    runtime: docker
+    rootDir: server
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    envVars:
+      - key: LLM_MODE
+        value: abonnement
+      - key: INSERTCOIN_ENABLED
+        value: "false"
+      - key: CORS_ORIGINS
+        value: https://not-human.onrender.com
+      - key: ACCESS_KEY                # ton code d'accès (12 caractères minimum)
+        sync: false
+      - key: CLAUDE_CODE_OAUTH_TOKEN   # ton jeton (claude setup-token)
+        sync: false
+
+  - type: web
+    name: not-human
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_GAME_SERVER
+        value: https://not-human-server.onrender.com
